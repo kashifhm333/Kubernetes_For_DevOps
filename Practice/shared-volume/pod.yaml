@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: pod
+  name: pod
+spec:
+  volumes:
+    - name: shared
+      emptyDir: {}
+  containers:
+  - image: nginx:latest
+    name: first 
+    volumeMounts:
+      - name: shared
+        mountPath: /car
+    command: ["/sh", "-c"]
+    args:
+      - |
+        echo "ronaldo" > /car/car.txt
+  - image: nginx:latest
+    name: second
+    volumeMounts:
+      - name: shared
+        mountPath: /car2
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
